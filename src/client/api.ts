@@ -296,12 +296,18 @@ export const api = {
   deleteGalleryItem: (id: number) =>
     requestJson<{ ok: boolean }>(`/api/admin/gallery/${id}`, { method: "DELETE" }),
 
-  getSettings: () => requestJson<{ settings: Record<string, string> }>("/api/admin/settings"),
+  getSettings: () =>
+    requestJson<{ settings: Record<string, string>; telegram_bot_configured?: boolean }>(
+      "/api/admin/settings",
+    ),
 
   updateSettings: (settings: Record<string, string>) =>
-    requestJson<{ settings: Record<string, string> }>("/api/admin/settings", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ settings }),
-    }),
+    requestJson<{ settings: Record<string, string>; telegram_bot_configured?: boolean }>(
+      "/api/admin/settings",
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ settings }),
+      },
+    ),
 };

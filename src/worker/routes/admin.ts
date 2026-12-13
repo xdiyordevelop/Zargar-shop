@@ -850,19 +850,26 @@ adminRoutes.delete("/gallery/:id", async (c) => {
 });
 
 // Sozlamalar
-function maskSettings(settings: Record<string, string>, hasEnvToken: boolean): Record<string, string> {
+function buildAdminSettingsResponse(settings: Record<string, string>, env: Env) {
   const copy = { ...settings };
-  if (copy.telegram_bot_token) {
-    copy.telegram_bot_token = "••••••••";
-  } else if (hasEnvToken) {
-    copy.telegram_bot_token = "••••••••";
+  const botConfigured = Boolean(copy.telegram_bot_token || env.TELEGRAM_BOT_TOKEN);
+  // Input ichiga soxta "••••••••" bermaymiz — brauzer autofill va xatolarining oldini oladi
+  copy.telegram_bot_token = "";
+  if (!copy.telegram_bot_username && env.TELEGRAM_BOT_USERNAME) {
+    copy.telegram_bot_username = env.TELEGRAM_BOT_USERNAME.trim().replace(/^@/, "");
   }
-  return copy;
+  if (!copy.admin_telegram_chat_id && env.ADMIN_TELEGRAM_CHAT_ID) {
+    copy.admin_telegram_chat_id = env.ADMIN_TELEGRAM_CHAT_ID.trim();
+  }
+  return {
+    settings: copy,
+    telegram_bot_configured: botConfigured,
+  };
 }
 
 adminRoutes.get("/settings", async (c) => {
   const settings = await getSettingsMap(c.env.DB);
-  return c.json({ settings: maskSettings(settings, Boolean(c.env.TELEGRAM_BOT_TOKEN)) });
+  return c.json(buildAdminSettingsResponse(settings, c.env));
 });
 
 adminRoutes.put("/settings", async (c) => {
@@ -875,14 +882,14 @@ adminRoutes.put("/settings", async (c) => {
     delete incoming.telegram_bot_username;
   }
 
-  if (incoming.telegram_bot_username) {
+  if (incoming.telegram_bot_username !== undefined) {
     incoming.telegram_bot_username = incoming.telegram_bot_username.trim().replace(/^@/, "");
   }
 
   const rawToken = (incoming.telegram_bot_token || "").trim();
-  if (rawToken === "••••••••") {
+  if (!rawToken || rawToken === "••••••••") {
     delete incoming.telegram_bot_token;
-  } else if (rawToken.length > 0) {
+  } else {
     try {
       const tgRes = await fetch(`https://api.telegram.org/bot${rawToken}/getMe`);
       const tgData = (await tgRes.json()) as {
@@ -907,5 +914,5 @@ adminRoutes.put("/settings", async (c) => {
       .run();
   }
   const settings = await getSettingsMap(c.env.DB);
-  return c.json({ settings: maskSettings(settings, Boolean(c.env.TELEGRAM_BOT_TOKEN)) });
+  return c.json(buildAdminSettingsResponse(settings, c.env));
 });

@@ -94,7 +94,10 @@ export function AdminDashboardPage({
 
   // Sozlamalar state
   const [settingsForm, setSettingsForm] = useState<Record<string, string>>({});
+  const [botConfigured, setBotConfigured] = useState(false);
+  const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsMsg, setSettingsMsg] = useState("");
+  const [settingsError, setSettingsError] = useState("");
 
   const loadOrdersAndStats = useCallback(async () => {
     const [d, o] = await Promise.all([
@@ -142,6 +145,7 @@ export function AdminDashboardPage({
   const loadSettings = useCallback(async () => {
     const res = await api.getSettings();
     setSettingsForm(res.settings);
+    setBotConfigured(Boolean(res.telegram_bot_configured));
   }, []);
 
   useEffect(() => {
@@ -299,13 +303,18 @@ export function AdminDashboardPage({
   async function handleSaveSettings(e: FormEvent) {
     e.preventDefault();
     setSettingsMsg("");
+    setSettingsError("");
+    setSettingsSaving(true);
     try {
       const res = await api.updateSettings(settingsForm);
       setSettingsForm(res.settings);
+      setBotConfigured(Boolean(res.telegram_bot_configured));
       setSettingsMsg("Sozlamalar muvaffaqiyatli saqlandi!");
       onInfoChanged();
     } catch (err) {
-      setSettingsMsg(err instanceof Error ? err.message : "Sozlamalarni saqlashda xatolik");
+      setSettingsError(err instanceof Error ? err.message : "Sozlamalarni saqlashda xatolik");
+    } finally {
+      setSettingsSaving(false);
     }
   }
 
@@ -1166,13 +1175,22 @@ export function AdminDashboardPage({
 
       {/* SOZLAMALAR */}
       {tab === "settings" && (
-        <form onSubmit={handleSaveSettings} className="luxury-card mt-6 max-w-2xl space-y-4 rounded-3xl p-6">
+        <form
+          onSubmit={handleSaveSettings}
+          autoComplete="off"
+          className="luxury-card mt-6 max-w-2xl space-y-4 rounded-2xl p-4 sm:rounded-3xl sm:p-6"
+        >
           <h3 className="font-serif-display text-2xl font-bold text-[#221D17]">
             Ustaxona va Narxlar Sozlamalari
           </h3>
           {settingsMsg && (
-            <div className="rounded-xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+            <div className="rounded-xl bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700">
               {settingsMsg}
+            </div>
+          )}
+          {settingsError && (
+            <div className="rounded-xl bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700">
+              {settingsError}
             </div>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
@@ -1292,27 +1310,41 @@ export function AdminDashboardPage({
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#4D4337]">
-              Telegram Bot Token (BotFather)
-            </label>
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-semibold text-[#4D4337]">
+                Telegram Bot Token (BotFather)
+              </label>
+              {botConfigured && (
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  Bot ulangan ✅
+                </span>
+              )}
+            </div>
             <input
               type="password"
+              name="tg_bot_token_override"
+              autoComplete="new-password"
               value={settingsForm.telegram_bot_token || ""}
               onChange={(e) =>
                 setSettingsForm({ ...settingsForm, telegram_bot_token: e.target.value })
               }
-              placeholder="BotFather tokeni"
+              placeholder={
+                botConfigured
+                  ? "Ulangan (almashtirish uchun yangi token kiriting)"
+                  : "BotFather tokeni"
+              }
               className="w-full rounded-xl border border-[#DFD2B8] bg-white px-3 py-2 text-sm"
             />
             <p className="mt-1 text-[11px] text-[#7C6E5D]">
-              Token saqlanganda bot username avtomatik aniqlanadi va maxfiy tarzda saqlanadi.
+              Token saqlanganda bot username avtomatik aniqlanadi; bo&apos;sh qoldirsangiz avvalgi token saqlanib qoladi.
             </p>
           </div>
           <button
             type="submit"
-            className="gold-gradient-btn rounded-full px-6 py-2.5 text-sm font-semibold"
+            disabled={settingsSaving}
+            className="gold-gradient-btn rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
-            Saqlash
+            {settingsSaving ? "Saqlanmoqda..." : "Saqlash"}
           </button>
         </form>
       )}
