@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream: #FAF7F2;
+    --bg-ivory: #F3ECE1;
+    --surface-white: #FFFFFF;
+    --text-ink: #221D17;
+    --text-muted: #6E6254;
+    --gold-primary: #B8862D;
+    --gold-bright: #D4AF37;
+    --gold-dark: #8C6419;
+    --gold-border: #E7D8BA;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-ink);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+}
+
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #C99A3B 0%, #A97922 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(169, 121, 34, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.gold-gradient-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px -6px rgba(169, 121, 34, 0.55);
+}
+
+.gold-gradient-btn:active {
+  transform: translateY(1px);
+}
+
+.luxury-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE0CD;
+  box-shadow: 0 10px 30px -15px rgba(61, 46, 20, 0.12);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

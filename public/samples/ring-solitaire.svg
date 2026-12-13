@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#FBF7EF"/>
+  <circle cx="300" cy="300" r="210" fill="#F5ECD9" opacity="0.65"/>
+  <defs>
+    <linearGradient id="gold1" x1="160" y1="160" x2="440" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C97B"/>
+      <stop offset="50%" stop-color="#C59835"/>
+      <stop offset="100%" stop-color="#8F6717"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="255" y1="130" x2="345" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#EAE6DC"/>
+      <stop offset="100%" stop-color="#D4C9B3"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="465" rx="110" ry="16" fill="#E3D4B7" opacity="0.5"/>
+  <circle cx="300" cy="335" r="115" stroke="url(#gold1)" stroke-width="26"/>
+  <circle cx="300" cy="335" r="102" stroke="#F8E7B9" stroke-width="3" opacity="0.7"/>
+  <path d="M258 212 L300 148 L342 212 L322 238 L278 238 Z" fill="url(#gem)" stroke="#B78B2C" stroke-width="4"/>
+  <path d="M258 212 L342 212 M276 185 L324 185 M300 148 L278 238 M300 148 L322 238" stroke="#C59835" stroke-width="2" opacity="0.7"/>
+  <path d="M270 236 L262 218 M330 236 L338 218" stroke="url(#gold1)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M415 155 L421 171 L437 177 L421 183 L415 199 L409 183 L393 177 L409 171 Z" fill="#C59835" opacity="0.65"/>
+</svg>

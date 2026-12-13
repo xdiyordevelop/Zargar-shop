@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#FBF7EF"/>
+  <circle cx="300" cy="300" r="210" fill="#F5ECD9" opacity="0.65"/>
+  <defs>
+    <linearGradient id="gold2" x1="150" y1="150" x2="450" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C97B"/>
+      <stop offset="50%" stop-color="#C59835"/>
+      <stop offset="100%" stop-color="#8F6717"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-55,0)">
+    <path d="M275 180 C275 145, 315 145, 315 180" stroke="url(#gold2)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M295 190 C250 220, 235 290, 295 365 C355 290, 340 220, 295 190 Z" stroke="url(#gold2)" stroke-width="14" fill="#FDF8EE"/>
+    <path d="M295 225 C270 245, 265 285, 295 330 C325 285, 320 245, 295 225 Z" stroke="#C59835" stroke-width="5" fill="#F4E6C5"/>
+    <circle cx="295" cy="280" r="12" fill="#C59835"/>
+    <circle cx="295" cy="382" r="9" fill="url(#gold2)"/>
+  </g>
+  <g transform="translate(65,25)">
+    <path d="M275 180 C275 145, 315 145, 315 180" stroke="url(#gold2)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M295 190 C250 220, 235 290, 295 365 C355 290, 340 220, 295 190 Z" stroke="url(#gold2)" stroke-width="14" fill="#FDF8EE"/>
+    <path d="M295 225 C270 245, 265 285, 295 330 C325 285, 320 245, 295 225 Z" stroke="#C59835" stroke-width="5" fill="#F4E6C5"/>
+    <circle cx="295" cy="280" r="12" fill="#C59835"/>
+    <circle cx="295" cy="382" r="9" fill="url(#gold2)"/>
+  </g>
+</svg>

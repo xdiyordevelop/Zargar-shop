@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#FBF7EF"/>
+  <circle cx="300" cy="300" r="210" fill="#F5ECD9" opacity="0.65"/>
+  <defs>
+    <linearGradient id="gold6" x1="180" y1="130" x2="420" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAD08B"/>
+      <stop offset="50%" stop-color="#C59835"/>
+      <stop offset="100%" stop-color="#8F6717"/>
+    </linearGradient>
+  </defs>
+  <path d="M210 110 L300 235 L390 110" stroke="url(#gold6)" stroke-width="6" stroke-dasharray="10 6"/>
+  <circle cx="300" cy="245" r="14" stroke="url(#gold6)" stroke-width="7" fill="#FBF7EF"/>
+  <circle cx="300" cy="345" r="88" stroke="url(#gold6)" stroke-width="18" fill="#FDF8EE"/>
+  <circle cx="300" cy="345" r="70" stroke="#DFC070" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="300" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="68" font-style="italic" fill="#B58727">Z</text>
+</svg>
